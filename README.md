@@ -283,13 +283,22 @@ Manage disk images without restarting:
 ### Build Steps
 
 ```bash
-# Clone the repository
-git clone https://github.com/rh1tech/frank-386.git
-cd frank-386
+# Clone this fork and its Waveshare branch
+git clone --branch waveshare-rp2350-pizero https://github.com/AidenShaw2020/frank-386-waveshare-pi-zero.git
+cd frank-386-waveshare-pi-zero
 
-# Build with default settings (M2 board, 378MHz, PS/2 keyboard)
-./build.sh
+# Build for Waveshare RP2350-PiZero (Z2), HDMI and USB keyboard
+./build.sh -b Z2 -c 504 -p 166 --hdmi --usb-hid
+```
 
+The instructions above build this fork, not the original upstream repository.
+Select `-b Z2` explicitly: running `./build.sh` without a board option defaults
+to M2. CMake selects the RP2350B board definition for Z2 automatically; do not
+override it with `-DPICO_BOARD=pico2`.
+
+Examples for other boards:
+
+```bash
 # Build for M1 board
 ./build.sh -M1
 
@@ -316,7 +325,7 @@ cd frank-386
 
 | Option | Description |
 |--------|-------------|
-| `-DPICO_BOARD=pico2` | Build for RP2350 (default) |
+| `PICO_BOARD` | Selected automatically from `BOARD`; do not force `pico2` for Z2 |
 | `-DBOARD=M1` | Use M1 GPIO layout |
 | `-DBOARD=M2` | Use M2 GPIO layout (default) |
 | `-DBOARD=PC` | Use Olimex PICO-PC layout |
