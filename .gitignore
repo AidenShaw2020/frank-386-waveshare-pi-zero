@@ -38,3 +38,8 @@ fix-z2-hdmi.ps1
 
 # Session handoff notes. These stay local - they are never published.
 HANDOFF*.md
+
+# Local inputs and build outputs
+/386/bios.bin
+/386/vgabios.bin
+/386/fdd0.img

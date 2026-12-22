@@ -194,7 +194,7 @@ SD Card Root/
 
 ### BIOS Files
 
-Download SeaBIOS and VGA BIOS from the [SeaBIOS releases](https://www.seabios.org/downloads/) or use bios.bin/vgabios.bin from `sdcard/386`.
+Run python rom_inputs.py 386 --from-folder /path/to/your/386 with your own ROMs, or python rom_inputs.py 386 --download to fetch the two verified files from the pinned FRANK upstream if authorized. See rom_inputs.py for hashes. Keep these local inputs private. The complete historical build sources for these modified ROMs have not been verified.
 
 ### Configuration File (config.ini)
 
@@ -389,18 +389,7 @@ Set `redirector = 1` in config.ini.
 The project's own code is under the MIT License. See [LICENSE](LICENSE) for
 the full text and for the third-party notices.
 
-Note that the **combined firmware binary is not MIT-only**. It links code under
-several licenses, and the strongest of them governs the whole image:
-
-- `drivers/ps2/` is `GPL-2.0-or-later` (derived from QuakeGeneric), so a
-  distributed binary built with the PS/2 driver is a derivative work under
-  GPL-2.0-or-later, and anyone who receives that binary is entitled to the
-  corresponding source under those terms.
-- The AdLib FM generator (fmopl, from MAME) is `LGPL-2.1-or-later`, and SeaBIOS
-  is `LGPL-3.0`.
-
-This is inherited from upstream frank-386 and is recorded here so that anyone
-redistributing a build knows which obligations actually apply.
+The Waveshare CMake target uses emu8950 for AdLib. The PS/2 driver (GPL-2.0-or-later), f_util.c (Apache-2.0) and separate SeaBIOS ROMs need individual review. Check the final link map before distributing a UF2. See [license texts](LICENSES/).
 
 ## Authors & Contributors
 
@@ -436,11 +425,9 @@ This project is based on the following open-source projects:
 - **License:** MIT
 - **Description:** PC peripheral emulation code including 8259 PIC, 8254 PIT, 8257 DMA, 8042 keyboard controller, PCI bus, PC speaker, VGA, and AdLib OPL2 proxy.
 
-### MAME FM Sound Generator
-- **Project:** [MAME](https://www.mamedev.org/)
-- **Author:** Tatsuyuki Satoh (1999-2000)
-- **License:** LGPL 2.1+
-- **Description:** FM OPL sound generator (fmopl) for AdLib emulation, forked from MAME and relicensed under LGPL.
+### emu8950
+
+[emu8950](https://github.com/digital-sound-antiques/emu8950) — MIT. See src/emu8950/emu8950.c and LICENSES/emu8950.txt.
 
 ### inih
 - **Project:** [inih](https://github.com/benhoyt/inih)
@@ -470,3 +457,9 @@ This project is based on the following open-source projects:
 - **Author:** Raspberry Pi (Trading) Ltd. (2020)
 - **License:** BSD 3-Clause
 - **Description:** PIO SPI driver for SD card communication.
+
+## Distribution materials
+
+Include LICENSES with the output. inih headers credit Ben Hoyt (2009–2020). Before distributing ROMs, match both binaries to complete buildable sources including local modifications and configuration. The license texts alone do not establish this match.
+
+The optional fdd0.img is user-supplied. Keep fda=fdd0.img for existing setups. Comment it out in 386/config.ini if you do not use a floppy.
