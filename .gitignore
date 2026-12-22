@@ -19,3 +19,8 @@ wifikbd
 initnet
 release
 .vscode/
+
+# Local inputs and build outputs
+/386/bios.bin
+/386/vgabios.bin
+/386/fdd0.img

@@ -113,7 +113,7 @@ SD Card Root/
 
 ### BIOS Files
 
-Download SeaBIOS and VGA BIOS from the [SeaBIOS releases](https://www.seabios.org/downloads/) or use bios.bin/vgabios.bin from `sdcard/386`.
+Run python rom_inputs.py 386 --from-folder /path/to/your/386 with your own ROMs, or python rom_inputs.py 386 --download to fetch the two verified files from the pinned FRANK upstream if authorized. See rom_inputs.py for hashes. Keep these local inputs private. The complete historical build sources for these modified ROMs have not been verified.
 
 ### Configuration File (config.ini)
 
@@ -332,11 +332,9 @@ This project is based on the following open-source projects:
 - **License:** MIT
 - **Description:** PC peripheral emulation code including 8259 PIC, 8254 PIT, 8257 DMA, 8042 keyboard controller, PCI bus, PC speaker, VGA, and AdLib OPL2 proxy.
 
-### MAME FM Sound Generator
-- **Project:** [MAME](https://www.mamedev.org/)
-- **Author:** Tatsuyuki Satoh (1999-2000)
-- **License:** LGPL 2.1+
-- **Description:** FM OPL sound generator (fmopl) for AdLib emulation, forked from MAME and relicensed under LGPL.
+### emu8950
+
+The CMake build uses emu8950. See LICENSES/emu8950.txt.
 
 ### inih
 - **Project:** [inih](https://github.com/benhoyt/inih)
@@ -366,3 +364,5 @@ This project is based on the following open-source projects:
 - **Author:** Raspberry Pi (Trading) Ltd. (2020)
 - **License:** BSD 3-Clause
 - **Description:** PIO SPI driver for SD card communication.
+
+The default fdd0.img is an optional user-supplied floppy. Keep your local configuration when upgrading.
